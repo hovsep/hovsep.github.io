@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FMesh Status Update: December 2026 | Ovsep Avakian</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/base.css">
+    <link rel="stylesheet" href="../../css/components.css">
+    <link rel="stylesheet" href="../../css/blog.css">
+</head>
+<body class="blog blog-post">
+    <main>
+        <header class="site-header">
+            <a href="../../" class="site-name"><span>&gt;</span> Ovsep Avakian</a>
+            <nav class="site-nav">
+                <a href="../../about/">about</a>
+                <a href="../../blog/" class="active">blog</a>
+                <a href="../../#projects">projects</a>
+            </nav>
+        </header>
+
+        <nav class="breadcrumb">
+            <a href="../">blog</a>
+            <span>/</span>
+            <span class="current">fmesh-status-update-december-2026</span>
+        </nav>
+
+        <article>
+            <header>
+                <p class="post-date">December 14, 2026</p>
+                <h1>FMesh Status Update: December 2026</h1>
+            </header>
+
+            <div class="content">
+                <p>
+                    Two months since the last update, and a lot happened. This time I'll keep it short. Four things:
+                </p>
+
+                <ul>
+                    <li><a href="#factory">FMesh is built by a factory now</a></li>
+                    <li><a href="#hub">Goodbye fmesh-export, hello fmesh-hub</a></li>
+                    <li><a href="#core">New in FMesh core</a></li>
+                    <li><a href="#awesome">FMesh is in awesome-fbp</a></li>
+                </ul>
+
+                <h2 id="factory">FMesh is built by a factory now</h2>
+
+                <p>
+                    FMesh is now developed by a fully agentic coding "factory". Every hour a scheduled run of an AI coding agent wakes up, looks at the issues in <a href="https://github.com/hovsep/fmesh" target="_blank" rel="noopener">fmesh</a>, <a href="https://github.com/hovsep/fmesh-hub" target="_blank" rel="noopener">fmesh-hub</a> and <a href="https://github.com/hovsep/fmesh-examples" target="_blank" rel="noopener">fmesh-examples</a>, and moves each one a step forward. GitHub labels say where an issue is:
+                </p>
+
+                <ol>
+                    <li>An issue gets the <code>factory</code> label.</li>
+                    <li>The agent proposes a solution on the issue: <code>factory:awaiting-decision</code>.</li>
+                    <li>We discuss it in the comments. A comment like "go with option A" counts as approval: <code>factory:approved</code>.</li>
+                    <li>The agent implements it and opens a PR: <code>factory:in-review</code>. It keeps the PR up to date, answers review comments and fixes CI.</li>
+                    <li>After the merge, an audit looks at what landed and files new issues for what it finds: <code>factory:audited</code>.</li>
+                </ol>
+
+                <figure class="diagram">
+                    <a href="image/factory.svg" target="_blank" rel="noopener"><img src="image/factory.svg" alt="The factory loop: issue, proposal, discussion, pull request, merge, post-merge audit, which files new issues. Non-risky issues skip straight to the pull request"></a>
+                    <figcaption>The factory loop. The audit feeds it new issues, so it never really stops.</figcaption>
+                </figure>
+
+                <p>
+                    Non-risky work (dependency bumps, version pins, docs, tests, coverage) gets <code>factory:auto</code> and skips the approval: the PR goes straight in and is merged once CI is green. <code>factory:hold</code> parks an issue. I'm involved only in features, severe bugs and design decisions. My job is mostly saying "option A" now. I can live with that.
+                </p>
+
+                <h2 id="hub">Goodbye fmesh-export, hello fmesh-hub</h2>
+
+                <p>
+                    The fmesh-export repo from the last post is gone (so the links there are dead, sorry). The exporters moved to <a href="https://github.com/hovsep/fmesh-hub/tree/main/export" target="_blank" rel="noopener">fmesh-hub/export</a>, same formats: DOT, Mermaid, D2, PlantUML, JSON and YAML.
+                </p>
+
+                <p>
+                    And fmesh-hub is no longer only a README. It is a multi-module repo: every extension is its own Go module, tested in CI and versioned on its own, so installing one never pulls in another one's dependencies. What's inside today:
+                </p>
+
+                <ul>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/export" target="_blank" rel="noopener">export</a>: a mesh as a diagram or as data.</li>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/profiler" target="_blank" rel="noopener">plugins/profiler</a>: where the mesh spends its time, per run, cycle and component. Moved here from FMesh core.</li>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/autowire" target="_blank" rel="noopener">plugins/autowire</a>: pipes by naming convention instead of a long list of <code>PipeTo</code> calls. Also moved from core.</li>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/cron" target="_blank" rel="noopener">plugins/cron</a>: run a job every N-th cycle.</li>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/typecheck" target="_blank" rel="noopener">plugins/typecheck</a>: a port plugin that refuses payloads of the wrong type.</li>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/stores/files" target="_blank" rel="noopener">stores/files</a>: keeps component state in files, so it survives a restart.</li>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/tools/debugger" target="_blank" rel="noopener">tools/debugger</a>: step through a mesh in the browser, with breakpoints.</li>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/tools/expr2mesh" target="_blank" rel="noopener">tools/expr2mesh</a>: turns an expression string into a mesh.</li>
+                </ul>
+
+                <p>
+                    The debugger is my favourite. It pauses between cycles, and you see the graph, the signals on every port and the component state:
+                </p>
+
+<pre><code>d, err := debugger.New(fm,
+    debugger.WithBreakpoints(debugger.OnComponent(&quot;parser&quot;)))
+go http.ListenAndServe(&quot;localhost:8080&quot;, d.Handler())
+ri, err := fm.Run(ctx) <span class="c">// pauses before cycle 1</span></code></pre>
+
+                <figure>
+                    <a href="image/debugger.png" target="_blank" rel="noopener"><img src="image/debugger.png" alt="The debugger paused on a breakpoint at the report component, showing the nine signals waiting on its input"></a>
+                    <figcaption>The debugger paused on a breakpoint.</figcaption>
+                </figure>
+
+                <p>
+                    expr2mesh is the fun one. Give it <code>(a + b) * max(a, c) &gt; 10 ? "high" : "low"</code> and every node of the syntax tree becomes a component. The value flows down one level per cycle:
+                </p>
+
+                <figure class="diagram">
+                    <a href="image/expr2mesh.svg" target="_blank" rel="noopener"><img src="image/expr2mesh.svg" alt="The mesh built from the expression: variables fan out at the top, each operator is a component, and the value flows down to the result"></a>
+                    <figcaption>An expression as a mesh, exported to DOT. Click to open the SVG.</figcaption>
+                </figure>
+
+                <h2 id="core">New in FMesh core</h2>
+
+                <p>
+                    Many of these are <strong>breaking</strong>, and the <a href="https://github.com/hovsep/fmesh/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> has before/after code for each one. All of this is on <code>main</code> and will ship in v1.19.0. The latest release is still v1.18.0.
+                </p>
+
+                <ul>
+                    <li><strong>Async inbound signals.</strong> <code>fmesh.WithInbox</code> feeds a long-running mesh from a channel. An idle mesh waits for the next message instead of stopping.</li>
+                    <li><strong>External state storage.</strong> <code>component.WithStateStore</code> keeps a component's state in a store. The new <code>statestore</code> package has the contract, codecs and an in-memory store, and the file store lives in the hub.</li>
+                    <li><strong>Structure is locked during <code>Run</code></strong>, and there is a removal API: <code>RemoveComponents</code>, <code>Unpipe</code> and friends. Changing a running mesh fails with <code>ErrStructureLocked</code>.</li>
+                    <li><strong>Port plugins</strong> (<code>port.WithPlugins</code>), the thing typecheck is built on.</li>
+                    <li><strong>Logging is <code>log/slog</code></strong>, and silent by default. Pass your own with <code>fmesh.WithLogger</code>.</li>
+                    <li><strong>Run guard.</strong> A second <code>Run</code> while one is running fails with <code>ErrAlreadyRunning</code> instead of racing.</li>
+                    <li><strong>Waiting components' outputs are flushed</strong> now, not kept on the port.</li>
+                    <li><strong>History keeps the last 1000 cycles</strong> by default, not all of them.</li>
+                    <li><strong>Faster signal appends.</strong> Appending to a signal group is no longer quadratic.</li>
+                </ul>
+
+                <p>The inbox in a few lines:</p>
+
+<pre><code>inbox := make(chan fmesh.Inbound)
+fm, err := fmesh.New(&quot;app&quot;,
+    fmesh.WithInbox(inbox), fmesh.WithUnlimitedTime())
+
+go func() {
+    defer close(inbox) <span class="c">// a closed inbox means no more input</span>
+    inbox &lt;- fmesh.Inbound{Component: &quot;greet&quot;, Port: &quot;name&quot;,
+        Signals: signal.NewGroup(&quot;Ann&quot;)}
+}()
+
+ri, err := fm.Run(ctx)</code></pre>
+
+                <p>And a state store, here the file one from the hub:</p>
+
+<pre><code>store, err := files.New(&quot;state&quot;) <span class="c">// or statestore.NewMemory()</span>
+c, err := component.New(&quot;counter&quot;,
+    component.WithStateStore(store),
+    component.WithActivationFunc(count),
+)</code></pre>
+
+                <h2 id="awesome">FMesh is in awesome-fbp</h2>
+
+                <p>
+                    Not awesome-go yet, but FMesh got into <a href="https://github.com/samuell/awesome-fbp" target="_blank" rel="noopener">awesome-fbp</a>, the list of Flow-Based Programming resources. It's in the Go section: "FMesh - FBP inspired framework with deterministic, discrete execution cycles." Short and true.
+                </p>
+
+                <p>
+                    Make meshes, not war!
+                </p>
+            </div>
+
+            <nav class="post-nav">
+                <a href="../">← Back to all posts</a>
+            </nav>
+        </article>
+    </main>
+
+    <footer>
+        <p>© 2026 Ovsep Avakian</p>
+    </footer>
+
+</body>
+</html>
