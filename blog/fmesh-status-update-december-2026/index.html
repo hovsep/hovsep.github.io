@@ -72,7 +72,7 @@
                 <h2 id="hub">Goodbye fmesh-export, hello fmesh-hub</h2>
 
                 <p>
-                    The fmesh-export repo from the last post is gone (so the links there are dead, sorry). The exporters moved to <a href="https://github.com/hovsep/fmesh-hub/tree/main/export" target="_blank" rel="noopener">fmesh-hub/export</a>, same formats: DOT, Mermaid, D2, PlantUML, JSON and YAML.
+                    The fmesh-export repo from the last post is gone. The exporters moved to <a href="https://github.com/hovsep/fmesh-hub/tree/main/export" target="_blank" rel="noopener">fmesh-hub/export</a>, same formats: DOT, Mermaid, D2, PlantUML, JSON and YAML. Plus a new one, <code>three</code>: a 3D scene of the mesh you can walk through in the browser.
                 </p>
 
                 <p>
@@ -85,7 +85,9 @@
                     <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/autowire" target="_blank" rel="noopener">plugins/autowire</a>: pipes by naming convention instead of a long list of <code>PipeTo</code> calls. Also moved from core.</li>
                     <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/cron" target="_blank" rel="noopener">plugins/cron</a>: run a job every N-th cycle.</li>
                     <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/typecheck" target="_blank" rel="noopener">plugins/typecheck</a>: a port plugin that refuses payloads of the wrong type.</li>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/stores/files" target="_blank" rel="noopener">stores/files</a>: keeps component state in files, so it survives a restart.</li>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/feed" target="_blank" rel="noopener">plugins/feed</a>: feeds signals into a running mesh from a channel.</li>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/statestore" target="_blank" rel="noopener">plugins/statestore</a>: keeps component state in a store, so a component picks up where it stopped.</li>
+                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/statestore-files" target="_blank" rel="noopener">plugins/statestore-files</a>: the store that keeps that state in files, so it survives a restart.</li>
                     <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/tools/debugger" target="_blank" rel="noopener">tools/debugger</a>: step through a mesh in the browser, with breakpoints.</li>
                     <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/tools/expr2mesh" target="_blank" rel="noopener">tools/expr2mesh</a>: turns an expression string into a mesh.</li>
                 </ul>
@@ -113,16 +115,36 @@ ri, err := fm.Run(ctx) <span class="c">// pauses before cycle 1</span></code></p
                     <figcaption>An expression as a mesh, exported to DOT. Click to open the SVG.</figcaption>
                 </figure>
 
+                <p>
+                    Two of the plugins started in FMesh core and moved out before any release, because core does not need them. <code>feed</code> puts signals from a channel onto input ports between cycles. The mesh never waits for the channel: it takes what is there and runs, and it still stops when nothing is left to do.
+                </p>
+
+<pre><code>ch := make(chan feed.Message, 8)
+fm, err := fmesh.New(&quot;app&quot;, feed.WithChannel(ch))
+<span class="c">// ... add components ...</span>
+ch &lt;- feed.PutPayloads(&quot;greet&quot;, &quot;name&quot;, &quot;Ann&quot;) <span class="c">// lands before cycle 1</span>
+ri, err := fm.Run(ctx)</code></pre>
+
+                <p>
+                    <code>statestore</code> keeps a component's state in a store. It loads it before the first activation, saves the changes after each one, and rolls back when an activation fails:
+                </p>
+
+<pre><code><span class="c">// files.WithStore keeps state in a directory,</span>
+<span class="c">// statestore.WithStore(statestore.NewMemory()) in memory</span>
+c, err := component.New(&quot;counter&quot;,
+    files.WithStore(&quot;state&quot;),
+    component.WithActivationFunc(count),
+)</code></pre>
+
                 <h2 id="core">New in FMesh core</h2>
 
                 <p>
-                    Many of these are <strong>breaking</strong>, and the <a href="https://github.com/hovsep/fmesh/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> has before/after code for each one. All of this is on <code>main</code> and will ship in v1.19.0. The latest release is still v1.18.0.
+                    Many of these are <strong>breaking</strong>, and the <a href="https://github.com/hovsep/fmesh/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> will have before/after code for each one. All of this is on <code>main</code> and will ship in v1.19.0. The latest release is still v1.18.0.
                 </p>
 
                 <ul>
-                    <li><strong>Async inbound signals.</strong> <code>fmesh.WithInbox</code> feeds a long-running mesh from a channel. An idle mesh waits for the next message instead of stopping.</li>
-                    <li><strong>External state storage.</strong> <code>component.WithStateStore</code> keeps a component's state in a store. The new <code>statestore</code> package has the contract, codecs and an in-memory store, and the file store lives in the hub.</li>
                     <li><strong>Structure is locked during <code>Run</code></strong>, and there is a removal API: <code>RemoveComponents</code>, <code>Unpipe</code> and friends. Changing a running mesh fails with <code>ErrStructureLocked</code>.</li>
+                    <li><strong>Activation codes say what happened</strong> (<code>ActivationCodeFailed</code>, <code>ActivationCodePanicked</code>), and a <code>*component.HookError</code> tells a failing hook from a failing activation function.</li>
                     <li><strong>Port plugins</strong> (<code>port.WithPlugins</code>), the thing typecheck is built on.</li>
                     <li><strong>Logging is <code>log/slog</code></strong>, and silent by default. Pass your own with <code>fmesh.WithLogger</code>.</li>
                     <li><strong>Run guard.</strong> A second <code>Run</code> while one is running fails with <code>ErrAlreadyRunning</code> instead of racing.</li>
@@ -130,28 +152,6 @@ ri, err := fm.Run(ctx) <span class="c">// pauses before cycle 1</span></code></p
                     <li><strong>History keeps the last 1000 cycles</strong> by default, not all of them.</li>
                     <li><strong>Faster signal appends.</strong> Appending to a signal group is no longer quadratic.</li>
                 </ul>
-
-                <p>The inbox in a few lines:</p>
-
-<pre><code>inbox := make(chan fmesh.Inbound)
-fm, err := fmesh.New(&quot;app&quot;,
-    fmesh.WithInbox(inbox), fmesh.WithUnlimitedTime())
-
-go func() {
-    defer close(inbox) <span class="c">// a closed inbox means no more input</span>
-    inbox &lt;- fmesh.Inbound{Component: &quot;greet&quot;, Port: &quot;name&quot;,
-        Signals: signal.NewGroup(&quot;Ann&quot;)}
-}()
-
-ri, err := fm.Run(ctx)</code></pre>
-
-                <p>And a state store, here the file one from the hub:</p>
-
-<pre><code>store, err := files.New(&quot;state&quot;) <span class="c">// or statestore.NewMemory()</span>
-c, err := component.New(&quot;counter&quot;,
-    component.WithStateStore(store),
-    component.WithActivationFunc(count),
-)</code></pre>
 
                 <h2 id="awesome">FMesh is in awesome-fbp</h2>
 

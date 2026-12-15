@@ -204,7 +204,7 @@ v1.12.0        <span class="c">// served; the codename &quot;Kotayk&quot; is in 
                 <h2 id="export">fmesh-export</h2>
 
                 <p>
-                    Exporters used to live in two places: a DOT exporter in a separate <code>fmesh-graphviz</code> repo and a JSON plugin inside FMesh. Both were wrong. An exporter only reads a mesh, so it should not be a plugin, and one repo per format does not scale. All of them moved to one new module, <a href="https://github.com/hovsep/fmesh-export" target="_blank" rel="noopener">fmesh-export</a>, one package per format:
+                    Exporters used to live in two places: a DOT exporter in a separate <code>fmesh-graphviz</code> repo and a JSON plugin inside FMesh. Both were wrong. An exporter only reads a mesh, so it should not be a plugin, and one repo per format does not scale. All of them moved to one new module, <a href="https://github.com/hovsep/fmesh-hub/tree/main/export" target="_blank" rel="noopener">fmesh-export</a> (it lives in fmesh-hub now), one package per format:
                 </p>
 
                 <ul>
