@@ -40,13 +40,13 @@
                 </p>
 
                 <ul>
-                    <li><a href="#factory">FMesh is built by a factory now</a></li>
-                    <li><a href="#hub">Goodbye fmesh-export, hello fmesh-hub</a></li>
-                    <li><a href="#core">New in FMesh core</a></li>
-                    <li><a href="#awesome">FMesh is in awesome-fbp</a></li>
+                    <li><a href="#factory">Agentic code factory</a></li>
+                    <li><a href="#hub">fmesh-hub replaces fmesh-export</a></li>
+                    <li><a href="#core">New in core</a></li>
+                    <li><a href="#awesome">FMesh in awesome-fbp</a></li>
                 </ul>
 
-                <h2 id="factory">FMesh is built by a factory now</h2>
+                <h2 id="factory">Agentic code factory</h2>
 
                 <p>
                     FMesh is now developed by a fully agentic coding "factory". Every hour a scheduled run of an AI coding agent wakes up, looks at the issues in <a href="https://github.com/hovsep/fmesh" target="_blank" rel="noopener">fmesh</a>, <a href="https://github.com/hovsep/fmesh-hub" target="_blank" rel="noopener">fmesh-hub</a> and <a href="https://github.com/hovsep/fmesh-examples" target="_blank" rel="noopener">fmesh-examples</a>, and moves each one a step forward. GitHub labels say where an issue is:
@@ -69,7 +69,7 @@
                     Non-risky work (dependency bumps, version pins, docs, tests, coverage) gets <code>factory:auto</code> and skips the approval: the PR goes straight in and is merged once CI is green. <code>factory:hold</code> parks an issue. I'm involved only in features, severe bugs and design decisions. My job is mostly saying "option A" now. I can live with that.
                 </p>
 
-                <h2 id="hub">Goodbye fmesh-export, hello fmesh-hub</h2>
+                <h2 id="hub">fmesh-hub replaces fmesh-export</h2>
 
                 <p>
                     The fmesh-export repo from the last post is gone. The exporters moved to <a href="https://github.com/hovsep/fmesh-hub/tree/main/export" target="_blank" rel="noopener">fmesh-hub/export</a>, same formats: DOT, Mermaid, D2, PlantUML, JSON and YAML. Plus a new one, <code>three</code>: a 3D scene of the mesh you can walk through in the browser.
@@ -136,7 +136,7 @@ c, err := component.New(&quot;counter&quot;,
     component.WithActivationFunc(count),
 )</code></pre>
 
-                <h2 id="core">New in FMesh core</h2>
+                <h2 id="core">New in core</h2>
 
                 <p>
                     Many of these are <strong>breaking</strong>, and the <a href="https://github.com/hovsep/fmesh/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> will have before/after code for each one. All of this is on <code>main</code> and will ship in v1.19.0. The latest release is still v1.18.0.
@@ -153,7 +153,7 @@ c, err := component.New(&quot;counter&quot;,
                     <li><strong>Faster signal appends.</strong> Appending to a signal group is no longer quadratic.</li>
                 </ul>
 
-                <h2 id="awesome">FMesh is in awesome-fbp</h2>
+                <h2 id="awesome">FMesh in awesome-fbp</h2>
 
                 <p>
                     Not awesome-go yet, but FMesh got into <a href="https://github.com/samuell/awesome-fbp" target="_blank" rel="noopener">awesome-fbp</a>, the list of Flow-Based Programming resources. It's in the Go section: "FMesh - FBP inspired framework with deterministic, discrete execution cycles." Short and true.
