@@ -42,14 +42,14 @@
                 <ul>
                     <li><a href="#factory">Agentic code factory</a></li>
                     <li><a href="#hub">fmesh-hub replaces fmesh-export</a></li>
-                    <li><a href="#core">New in core</a></li>
+                    <li><a href="#features">New features</a></li>
                     <li><a href="#awesome">FMesh in awesome-fbp</a></li>
                 </ul>
 
                 <h2 id="factory">Agentic code factory</h2>
 
                 <p>
-                    FMesh is now developed by a fully agentic coding "factory". Every hour a scheduled run of an AI coding agent wakes up, looks at the issues in <a href="https://github.com/hovsep/fmesh" target="_blank" rel="noopener">fmesh</a>, <a href="https://github.com/hovsep/fmesh-hub" target="_blank" rel="noopener">fmesh-hub</a> and <a href="https://github.com/hovsep/fmesh-examples" target="_blank" rel="noopener">fmesh-examples</a>, and moves each one a step forward. GitHub labels say where an issue is:
+                    FMesh is now developed by a fully agentic coding "factory". Every hour a scheduled run of an AI coding agent wakes up, looks at GitHub issues in the fmesh repos, and moves each one a step forward. GitHub labels say where an issue is:
                 </p>
 
                 <ol>
@@ -72,51 +72,41 @@
                 <h2 id="hub">fmesh-hub replaces fmesh-export</h2>
 
                 <p>
-                    The fmesh-export repo from the last post is gone. The exporters moved to <a href="https://github.com/hovsep/fmesh-hub/tree/main/export" target="_blank" rel="noopener">fmesh-hub/export</a>, same formats: DOT, Mermaid, D2, PlantUML, JSON and YAML. Plus a new one, <code>three</code>: a 3D scene of the mesh you can walk through in the browser.
+                    The fmesh-export repo from the last post is gone. The exporters moved to <a href="https://github.com/hovsep/fmesh-hub" target="_blank" rel="noopener">fmesh-hub</a>, and the hub is no longer only a README. It is the home for everything around FMesh: exporters, plugins and tools. Each one is its own Go module, so you only pull in what you use. A few of my favourites:
                 </p>
 
                 <p>
-                    And fmesh-hub is no longer only a README. It is a multi-module repo: every extension is its own Go module, tested in CI and versioned on its own, so installing one never pulls in another one's dependencies. What's inside today:
+                    <strong>The debugger.</strong> Run a mesh in the browser one cycle at a time, set breakpoints, and see the signals on every port and the state of every component:
                 </p>
-
-                <ul>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/export" target="_blank" rel="noopener">export</a>: a mesh as a diagram or as data.</li>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/profiler" target="_blank" rel="noopener">plugins/profiler</a>: where the mesh spends its time, per run, cycle and component. Moved here from FMesh core.</li>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/autowire" target="_blank" rel="noopener">plugins/autowire</a>: pipes by naming convention instead of a long list of <code>PipeTo</code> calls. Also moved from core.</li>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/cron" target="_blank" rel="noopener">plugins/cron</a>: run a job every N-th cycle.</li>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/typecheck" target="_blank" rel="noopener">plugins/typecheck</a>: a port plugin that refuses payloads of the wrong type.</li>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/feed" target="_blank" rel="noopener">plugins/feed</a>: feeds signals into a running mesh from a channel.</li>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/statestore" target="_blank" rel="noopener">plugins/statestore</a>: keeps component state in a store, so a component picks up where it stopped.</li>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/plugins/statestore-files" target="_blank" rel="noopener">plugins/statestore-files</a>: the store that keeps that state in files, so it survives a restart.</li>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/tools/debugger" target="_blank" rel="noopener">tools/debugger</a>: step through a mesh in the browser, with breakpoints.</li>
-                    <li><a href="https://github.com/hovsep/fmesh-hub/tree/main/tools/expr2mesh" target="_blank" rel="noopener">tools/expr2mesh</a>: turns an expression string into a mesh.</li>
-                </ul>
-
-                <p>
-                    The debugger is my favourite. It pauses between cycles, and you see the graph, the signals on every port and the component state:
-                </p>
-
-<pre><code>d, err := debugger.New(fm,
-    debugger.WithBreakpoints(debugger.OnComponent(&quot;parser&quot;)))
-go http.ListenAndServe(&quot;localhost:8080&quot;, d.Handler())
-ri, err := fm.Run(ctx) <span class="c">// pauses before cycle 1</span></code></pre>
 
                 <figure>
-                    <a href="image/debugger.png" target="_blank" rel="noopener"><img src="image/debugger.png" alt="The debugger paused on a breakpoint at the report component, showing the nine signals waiting on its input"></a>
-                    <figcaption>The debugger paused on a breakpoint.</figcaption>
+                    <video width="100%" muted autoplay loop playsinline poster="image/debugger-poster.png" src="video/debugger.mp4"></video>
+                    <figcaption>Step, step, continue to the breakpoint on <code>report</code>, then hover it to see its inputs.</figcaption>
                 </figure>
 
                 <p>
-                    expr2mesh is the fun one. Give it <code>(a + b) * max(a, c) &gt; 10 ? "high" : "low"</code> and every node of the syntax tree becomes a component. The value flows down one level per cycle:
+                    <strong>The 3D exporter.</strong> Next to DOT, Mermaid, D2, PlantUML, JSON and YAML there is a new format, <code>three</code>: one HTML file with your mesh as a 3D scene. Components are buildings, pipes are glowing cables, and you walk through it in first person.
+                </p>
+
+                <p>
+                    <strong>expr2mesh</strong>, the fun one. Give it <code>(a + b) * max(a, c) &gt; 10 ? "high" : "low"</code> and every node of the syntax tree becomes a component. The value flows down one level per cycle:
                 </p>
 
                 <figure class="diagram">
-                    <a href="image/expr2mesh.svg" target="_blank" rel="noopener"><img src="image/expr2mesh.svg" alt="The mesh built from the expression: variables fan out at the top, each operator is a component, and the value flows down to the result"></a>
-                    <figcaption>An expression as a mesh, exported to DOT. Click to open the SVG.</figcaption>
+                    <a href="image/expr2mesh.png" target="_blank" rel="noopener"><img src="image/expr2mesh.png" alt="The mesh built from the expression: variables a, b and c at the top, each operator is a component, and the value flows down to the result"></a>
+                    <figcaption>An expression as a mesh, exported to Mermaid. Click to open it full size.</figcaption>
                 </figure>
 
+                <h2 id="features">New features</h2>
+
                 <p>
-                    Two of the plugins started in FMesh core and moved out before any release, because core does not need them. <code>feed</code> puts signals from a channel onto input ports between cycles. The mesh never waits for the channel: it takes what is there and runs, and it still stops when nothing is left to do.
+                    All of this is on <code>main</code> and will ship in v1.19.0 (the latest release is still v1.18.0). Some of it is <strong>breaking</strong>; the <a href="https://github.com/hovsep/fmesh/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> will have before/after code for each change, and the smaller ones too.
+                </p>
+
+                <h3>Long-running meshes</h3>
+
+                <p>
+                    Until now you put signals on the ports, called <code>Run</code>, and that was it. Now you can keep feeding a mesh while it runs, from a plain Go channel: requests, sensor readings, user clicks, anything that comes from outside over time. The mesh picks up whatever is waiting between cycles and never blocks on the channel:
                 </p>
 
 <pre><code>ch := make(chan feed.Message, 8)
@@ -125,38 +115,87 @@ fm, err := fmesh.New(&quot;app&quot;, feed.WithChannel(ch))
 ch &lt;- feed.PutPayloads(&quot;greet&quot;, &quot;name&quot;, &quot;Ann&quot;) <span class="c">// lands before cycle 1</span>
 ri, err := fm.Run(ctx)</code></pre>
 
+                <h3>Component state that survives a restart</h3>
+
                 <p>
-                    <code>statestore</code> keeps a component's state in a store. It loads it before the first activation, saves the changes after each one, and rolls back when an activation fails:
+                    A component's state used to live only in memory and die with the process. Now you can keep it somewhere: in files out of the box, or in any store you write yourself. The state is saved after every successful activation and rolled back when one fails, so a restarted mesh continues where the last one stopped.
                 </p>
 
-<pre><code><span class="c">// files.WithStore keeps state in a directory,</span>
-<span class="c">// statestore.WithStore(statestore.NewMemory()) in memory</span>
-c, err := component.New(&quot;counter&quot;,
-    files.WithStore(&quot;state&quot;),
-    component.WithActivationFunc(count),
-)</code></pre>
-
-                <h2 id="core">New in core</h2>
+                <h3>The graph is locked while it runs</h3>
 
                 <p>
-                    Many of these are <strong>breaking</strong>, and the <a href="https://github.com/hovsep/fmesh/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a> will have before/after code for each one. All of this is on <code>main</code> and will ship in v1.19.0. The latest release is still v1.18.0.
+                    For a while I played with the idea of dynamic, isomorphic meshes: graphs that change their own shape while they run. I parked that idea for now. It opens a big can of worms: races, lost signals, pipes that point to nowhere. Instead FMesh now locks the graph during <code>Run</code>, so you can't change the topology by accident. Adding or removing components, ports or pipes while the mesh runs fails with a clear error. Between runs you can still change everything, and now you can also take things apart: remove components, ports and pipes.
+                </p>
+
+                <h3>Port plugins</h3>
+
+                <p>
+                    Plugins used to attach to a whole mesh or a component. Now they can sit on a single port. The hub's <code>typecheck</code> plugin is built on this: it refuses a payload of the wrong type right where it enters, instead of somewhere deep inside an activation function.
+                </p>
+
+                <h3>Up to 18x faster, 99% less memory</h3>
+
+                <p>
+                    This one I'm really proud of. Signals are copy-on-write, and appending one signal to a group used to copy the whole group. So filling a port one signal at a time was quadratic: the more signals, the slower every next one. Now an append reuses the same array whenever it safely can, and the big cases simply collapsed:
                 </p>
 
                 <ul>
-                    <li><strong>Structure is locked during <code>Run</code></strong>, and there is a removal API: <code>RemoveComponents</code>, <code>Unpipe</code> and friends. Changing a running mesh fails with <code>ErrStructureLocked</code>.</li>
-                    <li><strong>Activation codes say what happened</strong> (<code>ActivationCodeFailed</code>, <code>ActivationCodePanicked</code>), and a <code>*component.HookError</code> tells a failing hook from a failing activation function.</li>
-                    <li><strong>Port plugins</strong> (<code>port.WithPlugins</code>), the thing typecheck is built on.</li>
-                    <li><strong>Logging is <code>log/slog</code></strong>, and silent by default. Pass your own with <code>fmesh.WithLogger</code>.</li>
-                    <li><strong>Run guard.</strong> A second <code>Run</code> while one is running fails with <code>ErrAlreadyRunning</code> instead of racing.</li>
-                    <li><strong>Waiting components' outputs are flushed</strong> now, not kept on the port.</li>
-                    <li><strong>History keeps the last 1000 cycles</strong> by default, not all of them.</li>
-                    <li><strong>Faster signal appends.</strong> Appending to a signal group is no longer quadratic.</li>
+                    <li>A fan-in mesh, 10,000 components sending into one: <strong>261 ms → 14.5 ms</strong>, 18x faster, and <strong>411 MB → 2.8 MB</strong> of memory.</li>
+                    <li>Putting 1,000 signals on a port one by one: <strong>16x faster</strong>. With 10,000 signals: <strong>165x faster</strong>, 217 ms → 1.3 ms.</li>
+                    <li>Building a group of 10,000 signals: 212 ms → 0.9 ms, and 99.8% less memory.</li>
                 </ul>
+
+                <p>
+                    Small meshes and small ports run as before: nothing got slower.
+                </p>
+
+                <details>
+                    <summary>Benchmarks (benchstat, before vs after)</summary>
+<pre><code>pkg: github.com/hovsep/fmesh
+                        sec/op (before)   sec/op (after)   vs base
+MeshRun/fan-in/10           35.32µ           34.55µ          ~
+MeshRun/fan-in/100         162.8µ           129.6µ        -20.39%
+MeshRun/fan-in/1000         5.972m           1.249m       -79.08%
+MeshRun/fan-in/10000      261.04m           14.54m        -94.43%
+MeshRun/wide/10000         11.69m           11.93m          ~
+MeshRun/fan-out/10000       9.881m          10.173m         ~
+
+                        B/op (before)     B/op (after)     vs base
+MeshRun/fan-in/1000       4436.1Ki          272.0Ki       -93.87%
+MeshRun/fan-in/10000    411.362Mi           2.791Mi       -99.32%
+
+pkg: github.com/hovsep/fmesh/port
+                        sec/op (before)   sec/op (after)   vs base
+PortPutOneByOne/10          1.349µ           1.254µ          ~
+PortPutOneByOne/100        33.49µ           11.63µ        -65.26%
+PortPutOneByOne/1000     1938.2µ           120.1µ         -93.81%
+PortPutOneByOne/10000   217.311m            1.318m        -99.39%
+
+                        B/op (before)     B/op (after)     vs base
+PortPutOneByOne/1000     4257.32Ki          93.37Ki       -97.81%
+PortPutOneByOne/10000   409.462Mi           1.057Mi       -99.74%
+
+pkg: github.com/hovsep/fmesh/signal
+                        sec/op (before)   sec/op (after)   vs base
+GroupBuild/10             931.8n           856.5n          ~
+GroupBuild/100           28.248µ           7.183µ         -74.57%
+GroupBuild/1000        1888.98µ           78.19µ          -95.86%
+GroupBuild/10000     212262.7µ           875.3µ          -99.59%
+
+                        B/op (before)     B/op (after)     vs base
+GroupBuild/10000     419133.0Ki           926.4Ki         -99.78%
+
+Intel Xeon @ 2.10GHz, 4 cores, 5 runs each. "~" means no significant change.</code></pre>
+                </details>
 
                 <h2 id="awesome">FMesh in awesome-fbp</h2>
 
                 <p>
-                    Not awesome-go yet, but FMesh got into <a href="https://github.com/samuell/awesome-fbp" target="_blank" rel="noopener">awesome-fbp</a>, the list of Flow-Based Programming resources. It's in the Go section: "FMesh - FBP inspired framework with deterministic, discrete execution cycles." Short and true.
+                    And the best news for the end. FMesh got into <a href="https://github.com/samuell/awesome-fbp" target="_blank" rel="noopener">awesome-fbp</a>, the list of Flow-Based Programming resources. It's in the Go section: "FMesh - FBP inspired framework with deterministic, discrete execution cycles." Short and true.
+                </p>
+
+                <p>
+                    I'm honestly excited about this one. Seeing FMesh listed next to the tools that inspired it means someone out there finds it useful. That gives me a huge boost of motivation to keep going. Next stop: awesome-go!
                 </p>
 
                 <p>
