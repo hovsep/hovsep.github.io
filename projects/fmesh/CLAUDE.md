@@ -16,7 +16,8 @@ background, teal-to-blue brand gradient, soft shadows, dark code window.
   `.f` function, `.t` type. Keep lines under ~90 characters so they fit the desktop window.
 - Sections, top to bottom: hero (pitch + animated hello-world mesh), numbers strip (with the
   live coverage badges), how it works, quick start, features bento, examples gallery
-  (`image/`, `video/`, copied from fmesh-examples), honest fit, closing call to action.
+  (`video/` with `image/*-poster.jpg`, recorded from fmesh-examples), honest fit, closing call
+  to action. Examples are always shown running (looping muted video), never as a static image.
 - Motion is CSS only: keyframes for the hero mesh, scroll-driven `animation-timeline: view()`
   for section reveals, guarded by `@supports` and `prefers-reduced-motion`. `html, body` use
   `overflow-x: clip` here, because `hidden` makes body a scroll container and breaks it.
