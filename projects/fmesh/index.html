@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FMesh: Flow-Based Programming for Go | Ovsep Avakian</title>
-    <meta name="description" content="FMesh is an open-source Flow-Based Programming framework for Go. Build programs as graphs of small components; FMesh runs everything that is ready concurrently.">
+    <meta name="description" content="FMesh is an open-source Flow-Based Programming framework for Go. Build programs as graphs of small components; FMesh runs them in cycles, concurrently, with no goroutines or locks to write.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,40 +23,145 @@
             </nav>
         </header>
 
-        <!-- Hero -->
+        <!-- Hero: pitch on the left, a live mesh on the right -->
         <section class="p-hero">
-            <img class="p-logo" src="image/logo.png" alt="FMesh logo" width="72" height="72">
-            <h1 class="p-title">Flow-Based Programming <span class="p-grad">for Go</span></h1>
-            <p class="p-lead">
-                Build programs as graphs of small components. FMesh runs them concurrently,
-                with no goroutines, channels or locks to manage.
-            </p>
-            <div class="p-actions">
-                <a class="p-btn p-btn-primary" href="https://github.com/hovsep/fmesh/wiki" target="_blank" rel="noopener">
-                    Get started
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <div class="p-hero-copy">
+                <a class="p-pill" href="../../blog/fmesh-status-update-december-2026/">
+                    <span class="p-pill-tag">New</span>
+                    December status update
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
-                <a class="p-btn p-btn-ghost" href="https://github.com/hovsep/fmesh" target="_blank" rel="noopener">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    View on GitHub
-                </a>
+                <h1 class="p-title">Draw the flow. <span class="p-grad">FMesh runs it.</span></h1>
+                <p class="p-lead">
+                    Flow-Based Programming for Go. Build a program as a graph of small components,
+                    connect them with pipes, and FMesh runs them concurrently. No goroutines,
+                    channels or locks to babysit.
+                </p>
+                <div class="p-actions">
+                    <a class="p-btn p-btn-primary" href="https://github.com/hovsep/fmesh/wiki" target="_blank" rel="noopener">
+                        Get started
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                    <a class="p-btn p-btn-ghost" href="https://github.com/hovsep/fmesh" target="_blank" rel="noopener">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        View on GitHub
+                    </a>
+                </div>
+                <p class="p-install"><span class="p-prompt">$</span> <code>go get github.com/hovsep/fmesh</code></p>
             </div>
-            <p class="p-install"><span class="p-prompt">$</span> <code>go get github.com/hovsep/fmesh</code></p>
+
+            <div class="p-hero-visual">
+                <div class="p-graph">
+                    <div class="p-window-bar p-window-bar-light">
+                        <span class="p-live"></span>
+                        <span class="p-window-name">mesh: hello world</span>
+                    </div>
+                    <svg class="p-graph-svg" viewBox="0 0 320 300" role="img" aria-label="Diagram: the strings hello and world flow into the concat component, a pipe carries the result to the uppercase component, which outputs HELLO WORLD!">
+                        <rect class="g-signal" x="30" y="8" width="110" height="28" rx="14"/>
+                        <text class="g-signal-text" x="85" y="27">"hello "</text>
+                        <rect class="g-signal" x="180" y="8" width="110" height="28" rx="14"/>
+                        <text class="g-signal-text" x="235" y="27">"world!"</text>
+
+                        <path class="g-pipe" d="M85 36 V72"/>
+                        <path class="g-pipe" d="M235 36 V72"/>
+
+                        <rect class="g-comp g-comp-a" x="30" y="72" width="260" height="62" rx="12"/>
+                        <text class="g-port-label" x="85" y="94">i1</text>
+                        <text class="g-port-label" x="235" y="94">i2</text>
+                        <text class="g-comp-name" x="160" y="107">concat</text>
+                        <text class="g-port-label" x="160" y="122">res</text>
+                        <circle class="g-port" cx="85" cy="72" r="6"/>
+                        <circle class="g-port" cx="235" cy="72" r="6"/>
+                        <circle class="g-port" cx="160" cy="134" r="6"/>
+
+                        <path class="g-pipe" d="M160 140 V178"/>
+
+                        <rect class="g-comp g-comp-b" x="30" y="184" width="260" height="62" rx="12"/>
+                        <text class="g-port-label" x="160" y="203">i1</text>
+                        <text class="g-comp-name" x="160" y="219">uppercase</text>
+                        <text class="g-port-label" x="160" y="234">res</text>
+                        <circle class="g-port" cx="160" cy="184" r="6"/>
+                        <circle class="g-port" cx="160" cy="246" r="6"/>
+
+                        <path class="g-pipe" d="M160 252 V264"/>
+                        <rect class="g-result" x="85" y="264" width="150" height="30" rx="15"/>
+                        <text class="g-result-text" x="160" y="284">HELLO WORLD!</text>
+
+                        <!-- Signals: one trip through the mesh per loop (cycle 1, then cycle 2) -->
+                        <circle class="g-dot g-dot-1" r="4.5"/>
+                        <circle class="g-dot g-dot-2" r="4.5"/>
+                        <circle class="g-dot g-dot-3" r="4.5"/>
+                    </svg>
+                    <div class="p-cycles" aria-hidden="true">
+                        <span class="p-cycle p-cycle-1">cycle 1</span>
+                        <span class="p-cycle p-cycle-2">cycle 2</span>
+                        <span class="p-cycle p-cycle-3">done</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Numbers strip -->
+        <section class="p-stats">
+            <div class="p-stat">
+                <span class="p-stat-big">0</span>
+                <span class="p-stat-text">goroutines, channels or locks you write to run components in parallel</span>
+            </div>
+            <div class="p-stat">
+                <span class="p-stat-big">30+</span>
+                <span class="p-stat-text">runnable examples, from a DNS server to a simulated human body</span>
+            </div>
+            <!-- Coverage badges are rebuilt by each repo's Coverage workflow on every push to main -->
+            <div class="p-stat">
+                <span class="p-stat-badges">
+                    <a href="https://hovsep.github.io/fmesh/" target="_blank" rel="noopener"><img src="https://hovsep.github.io/fmesh/coverage.svg" alt="fmesh coverage badge" width="112" height="20"></a>
+                    <a href="https://github.com/hovsep/fmesh-hub/tree/ci-coverage" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/hovsep/fmesh-hub/ci-coverage/coverage.svg" alt="fmesh-hub coverage badge" width="112" height="20"></a>
+                </span>
+                <span class="p-stat-text">test coverage of the core and the hub, measured on every push to main</span>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="p-section p-reveal">
+            <div class="p-section-head">
+                <p class="p-eyebrow">How it works</p>
+                <h2>Three ideas. That is the whole model.</h2>
+            </div>
+            <ol class="p-steps">
+                <li class="p-step">
+                    <span class="p-step-num">01</span>
+                    <h3>Components</h3>
+                    <p>A small function with named inputs and outputs. It knows nothing about its
+                        neighbours, so you can test it on its own.</p>
+                </li>
+                <li class="p-step">
+                    <span class="p-step-num">02</span>
+                    <h3>Pipes</h3>
+                    <p>A pipe connects an output to an input. Signals travel along it, and a signal
+                        can carry anything: a string, a struct, even an error.</p>
+                </li>
+                <li class="p-step">
+                    <span class="p-step-num">03</span>
+                    <h3>Cycles</h3>
+                    <p>FMesh runs in ticks. Every component with input activates, then the outputs
+                        move down the pipes. When nobody has work left, the run is over.</p>
+                </li>
+            </ol>
         </section>
 
         <!-- Quick start -->
-        <section class="p-section">
+        <section class="p-section p-reveal">
             <div class="p-section-head">
                 <p class="p-eyebrow">Quick start</p>
                 <h2>Define components. Connect ports. Run.</h2>
+                <p>The mesh from the top of the page, in under 30 lines of Go.</p>
             </div>
 
-            <div class="p-showcase">
-                <div class="p-window">
-                    <div class="p-window-bar">
-                        <span class="p-dots"><i></i><i></i><i></i></span>
-                        <span class="p-window-name">main.go</span>
-                    </div>
+            <div class="p-window">
+                <div class="p-window-bar">
+                    <span class="p-dots"><i></i><i></i><i></i></span>
+                    <span class="p-window-name">main.go</span>
+                </div>
 <pre class="p-code"><code><span class="c">// Error handling omitted for brevity</span>
 concat, _ := component.<span class="f">New</span>(<span class="s">"concat"</span>,
   component.<span class="f">WithInputs</span>(<span class="s">"i1"</span>, <span class="s">"i2"</span>),
@@ -84,101 +189,132 @@ concat.<span class="f">OutputByName</span>(<span class="s">"res"</span>).<span c
 concat.<span class="f">InputByName</span>(<span class="s">"i1"</span>).<span class="f">PutSignals</span>(signal.<span class="f">New</span>(<span class="s">"hello "</span>))
 concat.<span class="f">InputByName</span>(<span class="s">"i2"</span>).<span class="f">PutSignals</span>(signal.<span class="f">New</span>(<span class="s">"world!"</span>))
 fm.<span class="f">Run</span>(context.<span class="f">Background</span>())</code></pre>
-                </div>
-
-                <div class="p-graph">
-                    <div class="p-window-bar p-window-bar-light">
-                        <span class="p-window-name">mesh: hello world</span>
-                    </div>
-                    <svg class="p-graph-svg" viewBox="0 0 320 300" role="img" aria-label="Diagram: the strings hello and world flow into the concat component, a pipe carries the result to the uppercase component, which outputs HELLO WORLD!">
-                        <rect class="g-signal" x="30" y="8" width="110" height="28" rx="14"/>
-                        <text class="g-signal-text" x="85" y="27">"hello "</text>
-                        <rect class="g-signal" x="180" y="8" width="110" height="28" rx="14"/>
-                        <text class="g-signal-text" x="235" y="27">"world!"</text>
-
-                        <path class="g-pipe g-flow" d="M85 36 V72"/>
-                        <path class="g-pipe g-flow" d="M235 36 V72"/>
-
-                        <rect class="g-comp" x="30" y="72" width="260" height="62" rx="12"/>
-                        <text class="g-port-label" x="85" y="94">i1</text>
-                        <text class="g-port-label" x="235" y="94">i2</text>
-                        <text class="g-comp-name" x="160" y="107">concat</text>
-                        <text class="g-port-label" x="160" y="122">res</text>
-                        <circle class="g-port" cx="85" cy="72" r="6"/>
-                        <circle class="g-port" cx="235" cy="72" r="6"/>
-                        <circle class="g-port" cx="160" cy="134" r="6"/>
-
-                        <path class="g-pipe g-flow" d="M160 140 V178"/>
-
-                        <rect class="g-comp" x="30" y="184" width="260" height="62" rx="12"/>
-                        <text class="g-port-label" x="160" y="203">i1</text>
-                        <text class="g-comp-name" x="160" y="219">uppercase</text>
-                        <text class="g-port-label" x="160" y="234">res</text>
-                        <circle class="g-port" cx="160" cy="184" r="6"/>
-                        <circle class="g-port" cx="160" cy="246" r="6"/>
-
-                        <path class="g-pipe g-flow" d="M160 252 V264"/>
-                        <rect class="g-result" x="85" y="264" width="150" height="30" rx="15"/>
-                        <text class="g-result-text" x="160" y="284">HELLO WORLD!</text>
-                    </svg>
-                    <p class="p-output"><span class="p-prompt">$</span> go run .<br>Result: HELLO WORLD!</p>
-                </div>
+                <p class="p-output"><span class="p-prompt">$</span> go run .<br>Result: HELLO WORLD!</p>
             </div>
         </section>
 
         <!-- Features -->
-        <section class="p-section">
+        <section class="p-section p-reveal">
             <div class="p-section-head">
                 <p class="p-eyebrow">Why FMesh</p>
-                <h2>Model the flow. FMesh runs it.</h2>
+                <h2>You model the flow. FMesh does the boring part.</h2>
             </div>
-            <div class="p-features">
-                <div class="p-feature">
-                    <span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>
-                    <h3>Small components</h3>
-                    <p>Independent blocks with named ports. Easy to test on their own.</p>
-                </div>
-                <div class="p-feature">
-                    <span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+            <div class="p-bento">
+                <div class="p-feature p-feature-wide">
+                    <span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
                     <h3>Concurrency for free</h3>
-                    <p>Ready components run concurrently, by default as many at once as you have CPU cores.</p>
+                    <p>Components that are ready run at the same time, by default as many at once as
+                        you have CPU cores. You never start a goroutine. Want each one on its own?
+                        That is one option: <code>WithUnlimitedConcurrency</code>.</p>
                 </div>
                 <div class="p-feature">
-                    <span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
+                    <span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
                     <h3>Deterministic runs</h3>
-                    <p>Same input, same output. Runs you can reproduce and test.</p>
+                    <p>Same input, same output. A bug you can replay is a bug you can fix.</p>
+                </div>
+                <div class="p-feature">
+                    <span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/></svg></span>
+                    <h3>Hooks and plugins</h3>
+                    <p>Plug into the run, a cycle, a component or a port. A profiler and an autowire
+                        plugin come in the box.</p>
+                </div>
+                <div class="p-feature">
+                    <span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></span>
+                    <h3>Deadlines that reach</h3>
+                    <p><code>Run</code> takes a context, and a time limit becomes its deadline. It
+                        gets all the way to the HTTP calls inside your components.</p>
+                </div>
+                <div class="p-feature">
+                    <span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+                    <h3>Metadata</h3>
+                    <p>Tag signals, ports and components with strings or numbers. Then filter and
+                        route by them.</p>
+                </div>
+                <div class="p-feature">
+                    <span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>
+                    <h3>Run report</h3>
+                    <p><code>Run</code> tells you what happened in every cycle. Handy when a test is
+                        red and you want to know why.</p>
+                </div>
+                <div class="p-feature p-feature-wide">
+                    <span class="p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h6"/></svg></span>
+                    <h3>Untyped on purpose</h3>
+                    <p>One pipe can carry a string, a struct and an error. Go channels cannot. The
+                        price is that a type mismatch shows up when you read the payload, so
+                        <code>sig.As[int]()</code> reports it instead of hiding it.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Test coverage: badges are rebuilt by each repo's Coverage workflow on every push to main -->
-        <section class="p-section">
+        <!-- Examples -->
+        <section class="p-section p-reveal">
             <div class="p-section-head">
-                <p class="p-eyebrow">Test coverage</p>
-                <h2>Measured on every push to main.</h2>
-                <p>CI publishes fresh reports for the core library and the hub of extensions.</p>
+                <p class="p-eyebrow">Built with FMesh</p>
+                <h2>Elevators, engines and ray tracers.</h2>
+                <p>The examples repo has more than 30 programs. These are a few favourites. There
+                    is also Leon, a simulated human with a heart, lungs and the occasional bad day.</p>
             </div>
-            <div class="p-coverage">
-                <a class="p-cov" href="https://hovsep.github.io/fmesh/" target="_blank" rel="noopener">
-                    <span class="p-cov-name">fmesh</span>
-                    <img class="p-cov-badge" src="https://hovsep.github.io/fmesh/coverage.svg" alt="coverage badge" width="112" height="20">
-                    <span class="p-cov-note">Core library, per-package report</span>
+            <div class="p-gallery">
+                <a class="p-shot" href="https://github.com/hovsep/fmesh-examples/tree/main/simulation/elevator" target="_blank" rel="noopener">
+                    <img src="image/elevator.jpg" alt="Elevator simulation: two shafts, six floors, car panels and safety chain status" width="960" height="646" loading="lazy">
+                    <span class="p-shot-body">
+                        <span class="p-shot-name">simulation/elevator</span>
+                        <span class="p-shot-text">Two cars, six floors, 119 components. Call a car and watch the safety chain.</span>
+                    </span>
                 </a>
-                <a class="p-cov" href="https://github.com/hovsep/fmesh-hub/tree/ci-coverage" target="_blank" rel="noopener">
-                    <span class="p-cov-name">fmesh-hub</span>
-                    <img class="p-cov-badge" src="https://raw.githubusercontent.com/hovsep/fmesh-hub/ci-coverage/coverage.svg" alt="coverage badge" width="112" height="20">
-                    <span class="p-cov-note">Plugins, exporters and tools, per-module report</span>
+                <a class="p-shot" href="https://github.com/hovsep/fmesh-examples/tree/main/simulation/combustion_engine" target="_blank" rel="noopener">
+                    <img src="image/engine.jpg" alt="Combustion engine simulation: four cylinders, gauges and the cooling loop" width="960" height="726" loading="lazy">
+                    <span class="p-shot-body">
+                        <span class="p-shot-name">simulation/combustion_engine</span>
+                        <span class="p-shot-text">39 parts, one component each. Every stroke is one trip around the mesh.</span>
+                    </span>
                 </a>
+                <a class="p-shot" href="https://github.com/hovsep/fmesh-examples/tree/main/graphics/ray_tracer" target="_blank" rel="noopener">
+                    <video muted autoplay loop playsinline width="640" height="480" poster="image/ray-tracer-poster.jpg" src="video/ray-tracer.mp4" aria-label="Camera orbit around ray-traced spheres and F-MESH lettering"></video>
+                    <span class="p-shot-body">
+                        <span class="p-shot-name">graphics/ray_tracer</span>
+                        <span class="p-shot-text">Every render step is a component. Reflections are a loop in the graph.</span>
+                    </span>
+                </a>
+            </div>
+            <p class="p-more"><a href="https://github.com/hovsep/fmesh-examples" target="_blank" rel="noopener">Browse all examples <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+        </section>
+
+        <!-- Fit -->
+        <section class="p-section p-reveal">
+            <div class="p-section-head">
+                <p class="p-eyebrow">Honest fit</p>
+                <h2>Great at some things. Not at others.</h2>
+            </div>
+            <div class="p-fit">
+                <div class="p-fit-col p-fit-yes">
+                    <h3>Reach for FMesh</h3>
+                    <ul>
+                        <li>Data pipelines, ETL and format conversion</li>
+                        <li>Simulations and computational graphs</li>
+                        <li>Multi-step workflows and game logic</li>
+                        <li>Prototyping a dataflow design</li>
+                    </ul>
+                </div>
+                <div class="p-fit-col p-fit-no">
+                    <h3>Reach for something else</h3>
+                    <ul>
+                        <li>Real-time streaming: FMesh runs in cycles, not on a clock</li>
+                        <li>Backpressure: a mesh keeps its signals in memory for the run</li>
+                        <li>Long blocking work: one slow activation holds up its cycle</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
         <!-- Closing call to action -->
-        <section class="p-cta">
+        <section class="p-cta p-reveal">
             <h2>Start building with FMesh</h2>
+            <p>Read the wiki, borrow an example, ship a mesh.</p>
             <div class="p-actions">
                 <a class="p-btn p-btn-light" href="https://github.com/hovsep/fmesh/wiki" target="_blank" rel="noopener">
                     Read the wiki
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </a>
                 <a class="p-btn p-btn-outline" href="https://github.com/hovsep/fmesh" target="_blank" rel="noopener">View on GitHub</a>
             </div>
