@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FMesh, as a mesh | Ovsep Avakian</title>
+    <meta name="description" content="The FMesh project page, built as a mesh: content blocks are components, and a signal flows through the pipes as you scroll.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../css/base.css">
+    <link rel="stylesheet" href="../../../css/components.css">
+    <link rel="stylesheet" href="../../../css/product.css">
+    <link rel="stylesheet" href="../../../css/mesh-page.css">
+</head>
+<body class="product mesh-page">
+    <main>
+        <header class="site-header">
+            <a href="../../../" class="site-name"><span>&gt;</span> Ovsep Avakian</a>
+            <nav class="site-nav">
+                <a href="../../../about/">about</a>
+                <a href="../../../blog/">blog</a>
+                <a href="../../../#projects" class="active">projects</a>
+            </nav>
+        </header>
+
+        <div class="m-mesh">
+        <p class="m-seed"><span class="m-seed-dot" aria-hidden="true"></span>signal: <code>"hello, visitor"</code></p>
+        <div class="m-pipe" aria-hidden="true"><i class="m-signal"></i><span class="m-pipe-label">in</span></div>
+        <section class="m-comp" aria-labelledby="c-intro">
+            <span class="m-port m-port-in" aria-hidden="true"></span>
+            <header class="m-comp-head">
+                <span class="m-comp-name" id="c-intro">intro</span>
+                <span class="m-comp-cycle">cycle 1</span>
+            </header>
+            <div class="m-comp-body">
+                <h1 class="m-title">Draw the flow. <span class="p-grad">FMesh runs it.</span></h1>
+                <p class="m-lead">Flow-Based Programming for Go. Build a program as a graph of small
+                    components, connect them with pipes, and FMesh runs them concurrently. No goroutines,
+                    channels or locks to babysit.</p>
+                <p class="m-lead">This page is a mesh too. Scroll, and watch the signal.</p>
+                <div class="p-actions">
+                    <a class="p-btn p-btn-primary" href="https://github.com/hovsep/fmesh/wiki" target="_blank" rel="noopener">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                    <a class="p-btn p-btn-ghost" href="https://github.com/hovsep/fmesh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> View on GitHub</a>
+                </div>
+                <p class="p-install"><span class="p-prompt">$</span> <code>go get github.com/hovsep/fmesh</code></p>
+            </div>
+            <span class="m-port m-port-out" aria-hidden="true"></span>
+        </section>
+        <div class="m-pipe" aria-hidden="true"><i class="m-signal"></i><span class="m-pipe-label">"why should I care?"</span></div>
+        <section class="m-comp" aria-labelledby="c-model">
+            <span class="m-port m-port-in" aria-hidden="true"></span>
+            <header class="m-comp-head">
+                <span class="m-comp-name" id="c-model">model</span>
+                <span class="m-comp-cycle">cycle 2</span>
+            </header>
+            <div class="m-comp-body">
+                <h2>Three ideas. That is the whole model.</h2>
+                <dl class="m-defs">
+                    <div><dt>Component</dt><dd>A small function with named inputs and outputs, like each box on this page.</dd></div>
+                    <div><dt>Pipe</dt><dd>Connects an output to an input. Signals travel along it and can carry anything.</dd></div>
+                    <div><dt>Cycle</dt><dd>One tick. Every component with input activates, then outputs move down the pipes. No work left, run over.</dd></div>
+                </dl>
+            </div>
+            <span class="m-port m-port-out" aria-hidden="true"></span>
+        </section>
+        <div class="m-pipe" aria-hidden="true"><i class="m-signal"></i><span class="m-pipe-label">"show me code"</span></div>
+        <section class="m-comp" aria-labelledby="c-quickstart">
+            <span class="m-port m-port-in" aria-hidden="true"></span>
+            <header class="m-comp-head">
+                <span class="m-comp-name" id="c-quickstart">quickstart</span>
+                <span class="m-comp-cycle">cycle 3</span>
+            </header>
+            <div class="m-comp-body">
+                <h2>Define components. Connect ports. Run.</h2>
+                <div class="p-window">
+                    <div class="p-window-bar">
+                        <span class="p-dots"><i></i><i></i><i></i></span>
+                        <span class="p-window-name">main.go</span>
+                    </div>
+<pre class="p-code"><code><span class="c">// Error handling omitted for brevity</span>
+concat, _ := component.<span class="f">New</span>(<span class="s">"concat"</span>,
+  component.<span class="f">WithInputs</span>(<span class="s">"i1"</span>, <span class="s">"i2"</span>),
+  component.<span class="f">WithOutputs</span>(<span class="s">"res"</span>),
+  component.<span class="f">WithActivationFunc</span>(<span class="k">func</span>(_ <span class="t">context.Context</span>, this <span class="t">*component.Component</span>) <span class="t">error</span> {
+    word1 := this.<span class="f">InputByName</span>(<span class="s">"i1"</span>).<span class="f">Signals</span>().<span class="f">FirstPayloadOrDefault</span>(<span class="s">""</span>)
+    word2 := this.<span class="f">InputByName</span>(<span class="s">"i2"</span>).<span class="f">Signals</span>().<span class="f">FirstPayloadOrDefault</span>(<span class="s">""</span>)
+    <span class="k">return</span> this.<span class="f">OutputByName</span>(<span class="s">"res"</span>).<span class="f">PutSignals</span>(signal.<span class="f">New</span>(word1 + word2))
+  }))
+
+uppercase, _ := component.<span class="f">New</span>(<span class="s">"uppercase"</span>,
+  component.<span class="f">WithInputs</span>(<span class="s">"i1"</span>),
+  component.<span class="f">WithOutputs</span>(<span class="s">"res"</span>),
+  component.<span class="f">WithActivationFunc</span>(<span class="k">func</span>(_ <span class="t">context.Context</span>, this <span class="t">*component.Component</span>) <span class="t">error</span> {
+    str := this.<span class="f">InputByName</span>(<span class="s">"i1"</span>).<span class="f">Signals</span>().<span class="f">FirstPayloadOrDefault</span>(<span class="s">""</span>)
+    <span class="k">return</span> this.<span class="f">OutputByName</span>(<span class="s">"res"</span>).<span class="f">PutSignals</span>(signal.<span class="f">New</span>(strings.<span class="f">ToUpper</span>(str)))
+  }))
+
+<span class="c">// The mesh holds the components, a pipe connects them</span>
+fm, _ := fmesh.<span class="f">New</span>(<span class="s">"hello world"</span>)
+fm.<span class="f">AddComponents</span>(concat, uppercase)
+concat.<span class="f">OutputByName</span>(<span class="s">"res"</span>).<span class="f">PipeTo</span>(uppercase.<span class="f">InputByName</span>(<span class="s">"i1"</span>))
+
+<span class="c">// Seed the inputs, then run</span>
+concat.<span class="f">InputByName</span>(<span class="s">"i1"</span>).<span class="f">PutSignals</span>(signal.<span class="f">New</span>(<span class="s">"hello "</span>))
+concat.<span class="f">InputByName</span>(<span class="s">"i2"</span>).<span class="f">PutSignals</span>(signal.<span class="f">New</span>(<span class="s">"world!"</span>))
+fm.<span class="f">Run</span>(context.<span class="f">Background</span>())</code></pre>
+                    <p class="p-output"><span class="p-prompt">$</span> go run .<br>Result: HELLO WORLD!</p>
+                </div>
+            </div>
+            <span class="m-port m-port-out" aria-hidden="true"></span>
+        </section>
+        <div class="m-pipe m-pipe-short" aria-hidden="true"><i class="m-signal"></i><span class="m-pipe-label">fan-out</span></div>
+        <div class="m-fan">
+            <div class="m-branch">
+                <div class="m-pipe m-pipe-drop" aria-hidden="true"><i class="m-signal"></i></div>
+                <div class="m-comp m-comp-small" aria-labelledby="c-concurrency">
+                    <span class="m-port m-port-in" aria-hidden="true"></span>
+                    <header class="m-comp-head">
+                        <span class="m-comp-name" id="c-concurrency">concurrency</span>
+                        <span class="m-comp-cycle">cycle 4</span>
+                    </header>
+                    <div class="m-comp-body">
+                        <h3>Concurrency for free</h3>
+                        <p>Ready components run at the same time, as many at once as you have CPU cores. You never start a goroutine.</p>
+                    </div>
+                    <span class="m-port m-port-out" aria-hidden="true"></span>
+                </div>
+                <div class="m-pipe m-pipe-rise" aria-hidden="true"><i class="m-signal"></i></div>
+            </div>
+            <div class="m-branch">
+                <div class="m-pipe m-pipe-drop" aria-hidden="true"><i class="m-signal"></i></div>
+                <div class="m-comp m-comp-small" aria-labelledby="c-determinism">
+                    <span class="m-port m-port-in" aria-hidden="true"></span>
+                    <header class="m-comp-head">
+                        <span class="m-comp-name" id="c-determinism">determinism</span>
+                        <span class="m-comp-cycle">cycle 4</span>
+                    </header>
+                    <div class="m-comp-body">
+                        <h3>Deterministic runs</h3>
+                        <p>Same input, same output. A bug you can replay is a bug you can fix.</p>
+                    </div>
+                    <span class="m-port m-port-out" aria-hidden="true"></span>
+                </div>
+                <div class="m-pipe m-pipe-rise" aria-hidden="true"><i class="m-signal"></i></div>
+            </div>
+            <div class="m-branch">
+                <div class="m-pipe m-pipe-drop" aria-hidden="true"><i class="m-signal"></i></div>
+                <div class="m-comp m-comp-small" aria-labelledby="c-hooks">
+                    <span class="m-port m-port-in" aria-hidden="true"></span>
+                    <header class="m-comp-head">
+                        <span class="m-comp-name" id="c-hooks">hooks</span>
+                        <span class="m-comp-cycle">cycle 4</span>
+                    </header>
+                    <div class="m-comp-body">
+                        <h3>Hooks and plugins</h3>
+                        <p>Plug into the run, a cycle, a component or a port. A profiler and autowire come in the box.</p>
+                    </div>
+                    <span class="m-port m-port-out" aria-hidden="true"></span>
+                </div>
+                <div class="m-pipe m-pipe-rise" aria-hidden="true"><i class="m-signal"></i></div>
+            </div>
+        </div>
+        <div class="m-pipe m-pipe-short" aria-hidden="true"><i class="m-signal"></i><span class="m-pipe-label">fan-in</span></div>
+        <section class="m-comp" aria-labelledby="c-examples">
+            <span class="m-port m-port-in" aria-hidden="true"></span>
+            <header class="m-comp-head">
+                <span class="m-comp-name" id="c-examples">examples</span>
+                <span class="m-comp-cycle">cycle 5</span>
+            </header>
+            <div class="m-comp-body">
+                <h2>Elevators, engines and ray tracers.</h2>
+                <p>The examples repo has more than 30 programs. A few favourites:</p>
+                <div class="m-shots">
+                    <a href="https://github.com/hovsep/fmesh-examples/tree/main/simulation/elevator" target="_blank" rel="noopener"><img src="../image/elevator.jpg" alt="Elevator simulation with two shafts and six floors" width="960" height="646" loading="lazy"><span>simulation/elevator</span></a>
+                    <a href="https://github.com/hovsep/fmesh-examples/tree/main/simulation/combustion_engine" target="_blank" rel="noopener"><img src="../image/engine.jpg" alt="Combustion engine simulation with four cylinders and gauges" width="960" height="726" loading="lazy"><span>simulation/combustion_engine</span></a>
+                    <a href="https://github.com/hovsep/fmesh-examples/tree/main/graphics/ray_tracer" target="_blank" rel="noopener"><video muted autoplay loop playsinline width="640" height="480" poster="../image/ray-tracer-poster.jpg" src="../video/ray-tracer.mp4" aria-label="Camera orbit around ray-traced spheres"></video><span>graphics/ray_tracer</span></a>
+                </div>
+                <p class="m-more"><a href="https://github.com/hovsep/fmesh-examples" target="_blank" rel="noopener">Browse all examples <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+            </div>
+            <span class="m-port m-port-out" aria-hidden="true"></span>
+        </section>
+        <div class="m-pipe" aria-hidden="true"><i class="m-signal"></i><span class="m-pipe-label">"is it for me?"</span></div>
+        <section class="m-comp" aria-labelledby="c-fit">
+            <span class="m-port m-port-in" aria-hidden="true"></span>
+            <header class="m-comp-head">
+                <span class="m-comp-name" id="c-fit">fit</span>
+                <span class="m-comp-cycle">cycle 6</span>
+            </header>
+            <div class="m-comp-body">
+                <h2>Great at some things. Not at others.</h2>
+                <div class="m-fit">
+                    <ul class="m-fit-yes">
+                        <li>Data pipelines and ETL</li>
+                        <li>Simulations and computational graphs</li>
+                        <li>Workflows and game logic</li>
+                    </ul>
+                    <ul class="m-fit-no">
+                        <li>Real-time streaming: cycles, not a clock</li>
+                        <li>Backpressure: signals stay in memory</li>
+                        <li>Long blocking work: it holds up the cycle</li>
+                    </ul>
+                </div>
+            </div>
+            <span class="m-port m-port-out" aria-hidden="true"></span>
+        </section>
+        <div class="m-pipe" aria-hidden="true"><i class="m-signal"></i><span class="m-pipe-label">res</span></div>
+        <section class="m-result" aria-labelledby="c-result">
+            <span class="m-port m-port-in" aria-hidden="true"></span>
+            <h2 id="c-result">Start building with FMesh</h2>
+            <p>Read the wiki, borrow an example, ship a mesh.</p>
+            <div class="p-actions">
+                <a class="p-btn p-btn-light" href="https://github.com/hovsep/fmesh/wiki" target="_blank" rel="noopener">Read the wiki <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <a class="p-btn p-btn-outline" href="https://github.com/hovsep/fmesh" target="_blank" rel="noopener">View on GitHub</a>
+            </div>
+            <nav class="p-cta-links">
+                <a href="https://pkg.go.dev/github.com/hovsep/fmesh" target="_blank" rel="noopener">API reference</a>
+                <a href="https://github.com/hovsep/fmesh/releases" target="_blank" rel="noopener">Releases</a>
+                <a href="../">Regular page</a>
+            </nav>
+        </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Ovsep Avakian</p>
+    </footer>
+
+</body>
+</html>
