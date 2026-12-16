@@ -43,7 +43,7 @@
                     <li><a href="#factory">Agentic code factory</a></li>
                     <li><a href="#hub">fmesh-hub replaces fmesh-export</a></li>
                     <li><a href="#features">New features</a></li>
-                    <li><a href="#awesome">FMesh in awesome-fbp</a></li>
+                    <li><a href="#awesome">FMesh is awesome</a></li>
                 </ul>
 
                 <h2 id="factory">Agentic code factory</h2>
@@ -85,8 +85,13 @@
                 </figure>
 
                 <p>
-                    <strong>The 3D exporter.</strong> Next to DOT, Mermaid, D2, PlantUML, JSON and YAML there is a new format, <code>three</code>: one HTML file with your mesh as a 3D scene. Components are buildings, pipes are glowing cables, and you walk through it in first person.
+                    <strong>The 3D exporter.</strong> Next to DOT, Mermaid, D2, PlantUML, JSON and YAML there is a new format, <code>three</code>: one HTML file with your mesh as a 3D scene. Components are buildings, pipes are glowing cables, and you walk through it in first person:
                 </p>
+
+                <figure>
+                    <video width="100%" muted autoplay loop playsinline poster="image/three-poster.png" src="video/three.mp4"></video>
+                    <figcaption>A walk through the expr2mesh mesh below, then a click on a building to inspect it.</figcaption>
+                </figure>
 
                 <p>
                     <strong>expr2mesh</strong>, the fun one. Give it <code>(a + b) * max(a, c) &gt; 10 ? "high" : "low"</code> and every node of the syntax tree becomes a component. The value flows down one level per cycle:
@@ -130,7 +135,7 @@ ri, err := fm.Run(ctx)</code></pre>
                 <h3>Port plugins</h3>
 
                 <p>
-                    Plugins used to attach to a whole mesh or a component. Now they can sit on a single port. The hub's <code>typecheck</code> plugin is built on this: it refuses a payload of the wrong type right where it enters, instead of somewhere deep inside an activation function.
+                    Now ports have plugins too. The first one adds type checks, so you can write more type-strict meshes.
                 </p>
 
                 <h3>Up to 18x faster, 99% less memory</h3>
@@ -188,7 +193,7 @@ GroupBuild/10000     419133.0Ki           926.4Ki         -99.78%
 Intel Xeon @ 2.10GHz, 4 cores, 5 runs each. "~" means no significant change.</code></pre>
                 </details>
 
-                <h2 id="awesome">FMesh in awesome-fbp</h2>
+                <h2 id="awesome">FMesh is awesome</h2>
 
                 <p>
                     And the best news for the end. FMesh got into <a href="https://github.com/samuell/awesome-fbp" target="_blank" rel="noopener">awesome-fbp</a>, the list of Flow-Based Programming resources. It's in the Go section: "FMesh - FBP inspired framework with deterministic, discrete execution cycles." Short and true.
