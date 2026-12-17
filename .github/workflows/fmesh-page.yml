@@ -1,0 +1,45 @@
+name: FMesh page
+
+# The FMesh project pages must never contradict the latest FMesh release.
+# Daily, this builds and runs their quick-start sample against the latest
+# fmesh, checks that every Go name in their inline code still exists, and
+# checks their links. See .github/scripts/fmesh-page-check.py. A red run
+# means the page needs an update.
+
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  push:
+    branches: [master]
+    paths:
+      - "projects/fmesh/**"
+      - ".github/scripts/fmesh-page-check.py"
+      - ".github/workflows/fmesh-page.yml"
+  pull_request:
+    paths:
+      - "projects/fmesh/**"
+      - ".github/scripts/fmesh-page-check.py"
+      - ".github/workflows/fmesh-page.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the FMesh pages against the latest release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Check
+        run: python3 -I .github/scripts/fmesh-page-check.py

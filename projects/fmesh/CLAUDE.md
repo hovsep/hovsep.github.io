@@ -14,6 +14,9 @@ background, teal-to-blue brand gradient, soft shadows, dark code window.
   claims the README does not make. Avoid hard-coding version numbers.
 - The code sample is hand-highlighted with spans: `.c` comment, `.s` string, `.k` keyword,
   `.f` function, `.t` type. Keep lines under ~90 characters so they fit the desktop window.
+- The `FMesh page` workflow (`.github/scripts/fmesh-page-check.py`) runs daily: the sample must
+  build and print the shown output on the latest fmesh release (it prints `uppercase`'s `res`
+  port), every Go name in inline `<code>` must exist in fmesh or fmesh-hub, and links must answer.
 - Sections, top to bottom: hero (pitch + animated hello-world mesh), numbers strip (with the
   live coverage badges), how it works, quick start, features bento, examples gallery
   (`video/` with `image/*-poster.jpg`, recorded from fmesh-examples), honest fit, closing call
